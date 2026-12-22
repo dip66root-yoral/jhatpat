@@ -10,7 +10,9 @@ There is no build step. Upload the whole folder to Vercel, Netlify or GitHub Pag
 
 ## Where things are
 - `index.html`, `css/style.css`: the page and its look
-- `js/app.js`: menu, home page, adding files, running a tool, saving
+- `js/menu.js`: side menu, favourites and quick search
+- `js/look.js`: light and dark switch
+- `js/app.js`: home page, adding files, running a tool, saving
 - `js/pdf-list.js`, `js/pdf-tools.js`: PDF tools
 - `js/photo.js`: photo tools
 - `js/media.js`: video and audio tools

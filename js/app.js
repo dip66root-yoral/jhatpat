@@ -69,23 +69,16 @@
   }
 
   /* ---------- menu and home page ---------- */
-  $('cats').innerHTML = `<a href="#home" data-c="home">Home</a>${Object.entries(CATS).map(([c, x]) => `<a href="#${c}-tools" data-c="${c}">${x[0]}</a>`).join('')}`;
-  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, , text, d]]) => `<a href="#${c}-tools">${icon(d)}<div><h2>${name}</h2><p>${text}</p></div></a>`).join('');
+  J.menu.start(CATS, TOOLS);
+  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, , text, d]]) => `<a href="#${c}-tools" data-c="${c}">${icon(d)}<div><h2>${name}</h2><p>${text}</p></div></a>`).join('');
   $('sections').innerHTML = Object.entries(CATS).map(([c, [, title, text]]) =>
     `<section class="group" data-c="${c}"><div class="top"><h2>${title}</h2><p>${text}</p></div><div class="cards">${inCat(c).map(([k, t]) =>
       `<a class="tool" href="#${k}" data-k="${k}">${icon(t.icon)}<div><h3>${t.name}</h3><p>${t.blurb}</p></div></a>`).join('')}</div></section>`).join('');
 
   function centre(bar, el) { bar.scrollLeft = el.offsetLeft - bar.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2; }
-  function mark(cat, k) {
-    for (const a of $('cats').children) {
-      const on = a.dataset.c === cat;
-      on ? a.setAttribute('aria-current', k ? 'true' : 'page') : a.removeAttribute('aria-current');
-      if (on) centre($('cats'), a);
-    }
-  }
   function title(t) { document.title = t ? `${t} | Jhatpat` : 'Jhatpat, free online tools'; }
 
-  // The home page also shows one section on its own, and search results.
+  // The home page also shows one section on its own ('pdf'), or every tool without the welcome part ('all').
   function home(cat) {
     id = cat ? `${cat}-tools` : 'home';
     reset();
@@ -93,15 +86,14 @@
     $('toolpage').hidden = true;
     document.body.classList.remove('working');
     hold([]);
-    mark(cat || 'home');
-    title(cat && CATS[cat][1]);
-    $('home').classList.toggle('one', !!cat);
+    const head = cat && (cat === 'all' ? 'All tools' : CATS[cat][1]);
+    J.menu.at(cat === 'all' ? id : cat || 'home');
+    title(head);
+    $('home').classList.toggle('one', !!cat && cat !== 'all');
     $('listHead').hidden = !cat;
-    if (cat) { $('listHead').textContent = CATS[cat][1]; }
+    $('listHead').textContent = head || '';
     $('hero').hidden = $('tiles').hidden = $('why').hidden = !!cat;
-    $('none').hidden = true;
-    document.querySelectorAll('.tool').forEach(a => a.hidden = false);
-    document.querySelectorAll('.group').forEach(g => g.hidden = !!cat && g.dataset.c !== cat);
+    document.querySelectorAll('.group').forEach(g => g.hidden = !!CATS[cat] && g.dataset.c !== cat);
   }
   function pick(k) {
     id = k;
@@ -109,7 +101,7 @@
     const t = tool(), panel = t.mode === 'panel';
     $('home').hidden = true;
     $('toolpage').hidden = false;
-    mark(t.cat, k);
+    J.menu.at(t.cat, k);
     title(t.name);
     $('nav').innerHTML = inCat(t.cat).map(([x, y]) => `<a href="#${x}" ${x === k ? 'aria-current="page"' : ''}>${y.tab}</a>`).join('');
     centre($('nav'), $('nav').querySelector('[aria-current]'));
@@ -145,37 +137,13 @@
   }
   function route() {
     const k = location.hash.slice(1) || 'home', cat = k.endsWith('-tools') && k.slice(0, -6);
-    if (k === id || !(k === 'home' || CATS[cat] || TOOLS[k])) return;
-    if ($('q').value) $('q').value = '';
+    if (k === id || !(k === 'home' || cat === 'all' || CATS[cat] || TOOLS[k])) return;
     TOOLS[k] ? pick(k) : home(cat);
     scrollTo(0, 0);
     (TOOLS[k] ? $('name') : cat ? $('listHead') : null)?.focus({ preventScroll: true });
   }
   addEventListener('hashchange', route);
   addEventListener('popstate', route);
-
-  // Search looks through every tool. Enter opens the first match.
-  $('q').oninput = () => {
-    const w = $('q').value.toLowerCase().split(/\s+/).filter(x => x && !['a', 'the', 'to', 'my', 'of', 'in'].includes(x));
-    if (id !== 'home') { const text = $('q').value; history.pushState(null, '', '#home'); home(); $('q').value = text; }
-    let hits = 0;
-    document.querySelectorAll('.tool').forEach(a => {
-      const t = TOOLS[a.dataset.k], hay = `${t.name} ${t.blurb} ${t.words} ${CATS[t.cat][1]}`.toLowerCase();
-      a.hidden = !w.every(x => hay.includes(x));
-      hits += !a.hidden;
-    });
-    document.querySelectorAll('.group').forEach(g => g.hidden = !g.querySelector('.tool:not([hidden])'));
-    $('hero').hidden = $('tiles').hidden = $('why').hidden = w.length > 0;
-    $('listHead').hidden = !w.length || !hits;
-    $('listHead').textContent = 'Matching tools';
-    $('none').hidden = hits > 0;
-  };
-  $('q').onkeydown = e => {
-    const first = document.querySelector('.tool:not([hidden])');
-    if (e.key !== 'Enter' || !first || !$('q').value.trim()) return;
-    $('q').blur();
-    location.hash = first.dataset.k;
-  };
 
   /* ---------- home page: file first, then choose the tool ---------- */
   let held = [];
@@ -577,7 +545,7 @@
   const start = d => {
     for (const k in d.opts || {}) if (opts[k]) Object.assign(opts[k], d.opts[k]);
     const k = location.hash.slice(1) || d.id || 'home', cat = k.endsWith('-tools') && k.slice(0, -6);
-    TOOLS[k] ? pick(k) : home(CATS[cat] ? cat : '');
+    TOOLS[k] ? pick(k) : home(CATS[cat] || cat === 'all' ? cat : '');
   };
   const hot = self.claude?.hot;
   hot?.snapshot?.(() => ({ id, opts }));
