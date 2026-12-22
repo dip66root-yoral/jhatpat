@@ -26,7 +26,7 @@
     $('secs').innerHTML = Object.entries(CATS).map(([c, [name, , , d]]) =>
       `<li data-c="${c}"><a class="line${c === section ? ' now' : ''}" href="#${c}-tools"${here === `${c}-tools` ? ' aria-current="page"' : ''}>${icon(d)}<span>${name}</span><small>${Object.values(TOOLS).filter(t => t.cat === c).length}<span class="hide"> tools</span></small></a></li>`).join('');
     // The same two lists on the home page.
-    const strip = (title, list) => list.length ? `<h2>${title}</h2><ul>${list.slice(0, 6).map(k => `<li><a href="#${k}">${TOOLS[k].name}</a></li>`).join('')}</ul>` : '';
+    const strip = (title, list) => list.length ? `<h2>${title}</h2><ul>${list.slice(0, 6).map(k => `<li><a href="#${k}">${icon(TOOLS[k].icon)}${TOOLS[k].name}</a></li>`).join('')}</ul>` : '';
     $('homeRecent').innerHTML = strip('Recent', recent);
     $('homeStars').innerHTML = strip('Favourites', stars);
   }
