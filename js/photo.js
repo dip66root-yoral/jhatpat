@@ -400,6 +400,7 @@
   };
 
   // A drawn person outdoors, so every photo tool has something to try.
+  J.photo = { common, open, paint, each, underLimit, withDpi };
   J.samplePhoto = async () => {
     const c = newCanvas(1200, 1500), g = c.getContext('2d'), oval = (x, y, a, b, f) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
     const sky = g.createLinearGradient(0, 0, 0, 1500);

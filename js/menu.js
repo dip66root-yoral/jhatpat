@@ -4,7 +4,7 @@
   const { $, h, keep } = J;
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const CHEVRON = 'M9 6l6 6-6 6';
-  const wide = matchMedia('(min-width: 1080px)');
+  const wide = matchMedia('(min-width: 1080px), (min-width: 680px) and (pointer: fine)');
   let CATS, TOOLS, here = '', section = '';
 
   // Tool ids only, kept in this browser.
@@ -13,7 +13,6 @@
 
   /* ---------- side menu ---------- */
   const opened = new Set();
-  const link = k => `<li><a href="#${k}" data-k="${k}"${k === here ? ' aria-current="page"' : ''}>${TOOLS[k].name}</a></li>`;
   const badged = k => `<li data-c="${TOOLS[k].cat}"><a href="#${k}" data-k="${k}">${icon(TOOLS[k].icon)}${TOOLS[k].name}</a></li>`;
 
   function group(key, name, d, list, none) {
@@ -24,12 +23,12 @@
     $('mine').innerHTML = `<li><a class="line" href="#home"${here === 'home' ? ' aria-current="page"' : ''}>${icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z')}<span>Home</span></a></li>`
       + group('recent', 'Recent', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', recent, 'Tools you open will show here.')
       + group('stars', 'Favourites', 'M12 4l2.5 5.1 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z', stars, 'Open a tool and press the star to keep it here.');
-    $('secs').innerHTML = Object.entries(CATS).map(([c, [name, title, , d]]) => {
-      const list = Object.keys(TOOLS).filter(k => TOOLS[k].cat === c), open = opened.has(c);
-      return `<li data-c="${c}"><div class="line${c === section ? ' now' : ''}"><a href="#${c}-tools"${here === `${c}-tools` ? ' aria-current="page"' : ''}><i class="badge">${icon(d)}</i><span>${name}</span><small>${list.length}<span class="hide"> tools</span></small></a>
-        <button class="turn" type="button" data-open="${c}" aria-expanded="${open}" aria-controls="in-${c}" aria-label="Show ${title}">${icon(CHEVRON)}</button></div>
-        <ul class="inner" id="in-${c}" ${open ? '' : 'hidden'}>${list.map(link).join('')}</ul></li>`;
-    }).join('');
+    $('secs').innerHTML = Object.entries(CATS).map(([c, [name, , , d]]) =>
+      `<li data-c="${c}"><a class="line${c === section ? ' now' : ''}" href="#${c}-tools"${here === `${c}-tools` ? ' aria-current="page"' : ''}>${icon(d)}<span>${name}</span><small>${Object.values(TOOLS).filter(t => t.cat === c).length}<span class="hide"> tools</span></small></a></li>`).join('');
+    // The same two lists on the home page.
+    const strip = (title, list) => list.length ? `<h2>${title}</h2><ul>${list.slice(0, 6).map(k => `<li><a href="#${k}">${TOOLS[k].name}</a></li>`).join('')}</ul>` : '';
+    $('homeRecent').innerHTML = strip('Recent', recent);
+    $('homeStars').innerHTML = strip('Favourites', stars);
   }
   function flip(e) {
     const b = e.target.closest('[data-open]');
@@ -75,7 +74,7 @@
       list = list.filter(k => !used.has(k));
       list.forEach(k => used.add(k));
       return list.length ? `${title ? `<p role="presentation">${title}</p>` : ''}${list.map(k =>
-        `<div role="option" id="hit-${k}" data-k="${k}" data-c="${TOOLS[k].cat}"><i class="badge">${icon(TOOLS[k].icon)}</i><span>${TOOLS[k].name}</span><small>${CATS[TOOLS[k].cat][0]}</small></div>`).join('')}` : '';
+        `<div role="option" id="hit-${k}" data-k="${k}" data-c="${TOOLS[k].cat}">${icon(TOOLS[k].icon)}<span>${TOOLS[k].name}</span><small>${CATS[TOOLS[k].cat][0]}</small></div>`).join('')}` : '';
     };
     $('hits').innerHTML = found ? part('', found) : part('Recent', recent) + part('Favourites', stars) + part('All tools', Object.keys(TOOLS));
     $('none').hidden = !found || found.length > 0;
@@ -143,9 +142,7 @@
       });
     },
     at(cat, k) {
-      if (section) opened.delete(section);
       section = CATS[cat] ? cat : '';
-      if (section) opened.add(section);
       here = k || (section ? `${section}-tools` : cat);
       if (k) {
         recent = [k, ...recent.filter(x => x !== k)].slice(0, 6);
@@ -153,8 +150,8 @@
         star();
       }
       draw();
-      // Bring the open tool into view inside the menu, without moving the page.
-      const now = $('secs').querySelector('[aria-current]'), box = $('sideList');
+      // Bring the current section into view inside the menu, without moving the page.
+      const now = $('secs').querySelector('.now'), box = $('sideList');
       if (now) {
         const a = now.getBoundingClientRect(), b = box.getBoundingClientRect();
         if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += a.top - b.top - b.height / 2;

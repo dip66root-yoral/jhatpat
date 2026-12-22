@@ -57,6 +57,29 @@
   }
   const mp4 = () => new M.Mp4OutputFormat({ fastStart: 'in-memory' });
   const mp3 = async () => { await mp3Ready(); return new M.Mp3OutputFormat(); };
+  // Any video as an MP4 that phones and players open. The picture is copied when it already fits.
+  async function toMp4(file, tick) {
+    const s = { file };
+    s.info = await info(file);
+    if (!s.info.video) throw new Error('This file has no video in it.');
+    await aacReady();
+    const codec = await M.getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9', 'av1'], { width: s.info.w, height: s.info.h }), sound = await M.getFirstEncodableAudioCodec(['aac', 'opus']);
+    return convert(s, mp4(), { video: { codec: codec ?? undefined }, audio: { codec: sound ?? undefined } }, tick);
+  }
+  // Paints every frame through draw(context, width, height, seconds), and keeps the sound.
+  async function redraw(s, draw, tick) {
+    s.info = await info(s.file);
+    if (!s.info.video) throw new Error('This file has no video in it.');
+    await aacReady();
+    const f = Math.min(1, 1920 / Math.max(s.info.w, s.info.h)), w = Math.round(s.info.w * f / 2) * 2, height = Math.round(s.info.h * f / 2) * 2;
+    const codec = await M.getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9', 'av1'], { width: w, height });
+    if (!codec) throw new Error('This browser cannot make videos. Try the newest Chrome, Edge or Safari.');
+    const c = newCanvas(w, height), g = c.getContext('2d'), sound = await M.getFirstEncodableAudioCodec(['aac', 'opus']);
+    return convert(s, mp4(), {
+      video: { codec, bitrate: Math.round(Math.max(1.5e6, w * height * 4.5)), forceTranscode: true, processedWidth: w, processedHeight: height, process: frame => { frame.draw(g, 0, 0, w, height); draw(g, w, height, frame.timestamp); return c; } },
+      audio: { codec: sound ?? undefined }
+    }, tick);
+  }
   const lostSound = r => r.silent ? ' The sound could not be kept on this device.' : '';
 
   const common = { cat: 'media', mode: 'play', busy: 'Keep this page open. Long videos take a while, especially on a phone.' };
@@ -261,5 +284,5 @@
     }
   };
 
-  J.media = { info, clock };
+  J.media = { toMp4, redraw, info, clock };
 }

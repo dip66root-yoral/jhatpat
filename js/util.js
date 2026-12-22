@@ -13,6 +13,11 @@ const J = (() => {
     zip: ['js/vendor/jszip.min.js'],
     pptx: ['js/vendor/jszip.min.js', 'js/vendor/pptxgen.min.js'],
     qr: ['js/vendor/qrcode.js'],
+    qpdf: ['js/vendor/qpdf.js'],
+    ocr: ['js/vendor/tesseract.min.js'],
+    'ocr-eng': ['js/vendor/ocr-eng.js'],
+    'ocr-hin': ['js/vendor/ocr-hin.js'],
+    'ocr-ben': ['js/vendor/ocr-ben.js'],
     cutout: ['js/vendor/ort.js', 'js/vendor/u2netp.js']
   };
   const loaded = {};

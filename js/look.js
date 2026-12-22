@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const set = dark => {
     root.classList.toggle('dark', dark);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#15171a' : '#ffffff';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0d0f12' : '#ffffff';
     document.querySelectorAll('.look-switch').forEach(b => {
       b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       b.title = b.getAttribute('aria-label');

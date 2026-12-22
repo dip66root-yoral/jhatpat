@@ -46,7 +46,7 @@
   function explain(e) {
     console.error(e);
     const m = String(e && e.message || e);
-    if (/encrypt|password/i.test(m)) return 'This PDF is locked with a password. Save a copy without the password, then try again.';
+    if (/encrypt|password/i.test(m)) return 'This PDF is locked with a password. If you know it, take it off with the PDF password tool first, then try again.';
     if (/No PDF header|Invalid PDF|parse/i.test(m)) return 'This file could not be read as a PDF. It may be damaged.';
     if (/memory|allocation/i.test(m)) return 'This file is too big for your device to handle. Try a smaller one, or use a laptop.';
     return m || 'Something went wrong. Please try again.';
@@ -70,9 +70,35 @@
 
   /* ---------- menu and home page ---------- */
   J.menu.start(CATS, TOOLS);
-  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, , text, d]]) => `<a href="#${c}-tools" data-c="${c}">${icon(d)}<div><h2>${name}</h2><p>${text}</p></div></a>`).join('');
-  $('sections').innerHTML = Object.entries(CATS).map(([c, [, title, text]]) =>
-    `<section class="group" data-c="${c}"><div class="top"><h2>${title}</h2><p>${text}</p></div><div class="cards">${inCat(c).map(([k, t]) =>
+  const QUICK = ['merge', 'compress', 'photo-compress', 'signature-resize', 'passport-photo', 'scan-to-pdf', 'remove-background', 'slides', 'sign-pdf', 'image-to-text', 'video-to-mp3', 'resume', 'qr-code'];
+  $('howMany').textContent = `${Object.keys(TOOLS).length} free tools`;
+  // Common jobs: a tool with its settings already chosen.
+  const TASKS = [
+    ['Photo to 50 KB', 'photo-compress', { level: 'target', kb: 50 }],
+    ['Signature, 10 to 20 KB', 'signature-resize', { size: '140x60', most: 20, least: 10 }],
+    ['PDF under 200 KB', 'compress', { level: 'target', kb: 200 }],
+    ['PDF under 1 MB', 'compress', { level: 'target', kb: 1000 }],
+    ['PNG to JPG', 'photo-convert', { type: 'image/jpeg' }],
+    ['JPG to PNG', 'photo-convert', { type: 'image/png' }],
+    ['WebP to JPG', 'photo-convert', { type: 'image/jpeg' }],
+    ['Photo to WebP', 'photo-convert', { type: 'image/webp' }],
+    ['35 × 45 mm photo', 'passport-photo', { size: '35x45', sheet: 'one' }],
+    ['2 × 2 inch photo', 'passport-photo', { size: '51x51', sheet: 'one' }],
+    ['Passport photos on a 4 × 6 sheet', 'passport-photo', { size: '35x45', sheet: '4x6' }],
+    ['White background', 'remove-background', { back: '#ffffff' }],
+    ['Video under 16 MB', 'compress-video', { level: 'target', mb: 16 }]
+  ];
+  $('quick').innerHTML = QUICK.map(k => `<a href="#${k}">${icon(TOOLS[k].icon)}<span>${TOOLS[k].name}</span></a>`).join('');
+  $('tasks').innerHTML = TASKS.map(([name, k], i) => `<a href="#${k}" data-i="${i}">${name}</a>`).join('');
+  $('tasks').onclick = e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const [, k, o] = TASKS[a.dataset.i];
+    opts[k] = { ...Object.fromEntries(TOOLS[k].fields.map(f => [f.id, f.def])), ...o };
+  };
+  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, title, , d]]) => `<nav aria-label="${title}"><h3><a href="#${c}-tools">${icon(d)}${name}</a></h3><ul>${inCat(c).map(([k, t]) => `<li><a href="#${k}">${t.name}</a></li>`).join('')}</ul></nav>`).join('');
+  $('sections').innerHTML = Object.entries(CATS).map(([c, [, title, text, d]]) =>
+    `<section class="group" data-c="${c}"><div class="top">${icon(d)}<h2>${title}</h2><p>${text}</p></div><div class="cards">${inCat(c).map(([k, t]) =>
       `<a class="tool" href="#${k}" data-k="${k}">${icon(t.icon)}<div><h3>${t.name}</h3><p>${t.blurb}</p></div></a>`).join('')}</div></section>`).join('');
 
   function centre(bar, el) { bar.scrollLeft = el.offsetLeft - bar.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2; }
@@ -92,7 +118,8 @@
     $('home').classList.toggle('one', !!cat && cat !== 'all');
     $('listHead').hidden = !cat;
     $('listHead').textContent = head || '';
-    $('hero').hidden = $('tiles').hidden = $('why').hidden = !!cat;
+    $('hero').hidden = $('start').hidden = $('why').hidden = !!cat;
+    $('sections').hidden = !cat;
     document.querySelectorAll('.group').forEach(g => g.hidden = !!CATS[cat] && g.dataset.c !== cat);
   }
   function pick(k) {
@@ -105,11 +132,13 @@
     title(t.name);
     $('nav').innerHTML = inCat(t.cat).map(([x, y]) => `<a href="#${x}" ${x === k ? 'aria-current="page"' : ''}>${y.tab}</a>`).join('');
     centre($('nav'), $('nav').querySelector('[aria-current]'));
+    $('where').innerHTML = `<a href="#${t.cat}-tools">${CATS[t.cat][1]}</a>`;
     $('name').textContent = t.name;
     $('blurb').textContent = t.blurb;
     $('sheet').hidden = panel;
     $('panel').hidden = !panel;
     $('panel').replaceChildren();
+    J.give = null;
     $('stepsBox').hidden = !t.steps;
     $('steps').innerHTML = (t.steps || []).map(x => `<li>${x}</li>`).join('');
     $('tip').textContent = t.tip;
@@ -167,11 +196,13 @@
     history.pushState(null, '', `#${k}`);
     pick(k);
     scrollTo(0, 0);
+    if (TOOLS[k].mode === 'panel') { setTimeout(() => J.give?.(files.filter(f => takes(TOOLS[k], f))), 30); return; }
     add(files.filter(f => takes(TOOLS[k], f)));
   }
   $('homeFile').onchange = e => e.target.files.length && hold(e.target.files);
   $('homeSample').onclick = async () => { try { hold([await J.samplePhoto()]); } catch (e) { console.error(e); } };
   $('drophold').onclick = () => { hold([]); $('homeFile').focus(); };
+  J.openWith = openWith;
   $('acts').onclick = e => { const b = e.target.closest('[data-k]'); if (b) openWith(b.dataset.k, held); };
 
   /* ---------- options ---------- */

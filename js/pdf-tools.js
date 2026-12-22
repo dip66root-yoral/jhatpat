@@ -574,5 +574,5 @@ const PdfTools = (() => {
     return doc.save();
   }
 
-  return { view, renderPage, parseRange, toRange, merge, extract, arrange, compress, fromImages, toImages, number, watermark, findMarks, removeMarks, fadeMarks, sample };
+  return { view, open, seen, renderPage, parseRange, toRange, merge, extract, arrange, compress, fromImages, toImages, number, watermark, findMarks, removeMarks, fadeMarks, sample };
 })();

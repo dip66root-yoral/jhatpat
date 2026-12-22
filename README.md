@@ -16,7 +16,9 @@ There is no build step. Upload the whole folder to Vercel, Netlify or GitHub Pag
 - `js/pdf-list.js`, `js/pdf-tools.js`: PDF tools
 - `js/photo.js`: photo tools
 - `js/media.js`: video and audio tools
+- `js/link.js`, `js/link-worker.js`: video from a link. Only the worker may contact other sites (see `vercel.json`)
 - `js/panels.js`: study, everyday and developer tools
+- `js/scan.js`, `js/more-pdf.js`, `js/more-photo.js`, `js/more-media.js`, `js/more-panels.js`: scan, sign, password, signature, text from pictures, collage, blur, recorder, subtitles, EMI and GST, attendance, invoice
 - `js/slides.js`, `js/cards.js`, `js/writer.js`: presentation maker (screens, drawing and files, writing)
 - `js/util.js`, `js/ui.js`: small shared helpers
 - `js/vendor/`: open-source parts (nothing is fetched from other sites except the fonts), with their licences in LICENSES.txt

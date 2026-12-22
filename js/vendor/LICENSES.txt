@@ -12,3 +12,9 @@ pdf-lib.min.js                  pdf-lib 1.17.1, MIT                             
 pdf.min.js, pdf.worker.min.js   PDF.js 3.11.174, Apache License 2.0              https://github.com/mozilla/pdf.js
 jszip.min.js                    JSZip 3.10.1, MIT                                https://github.com/Stuk/jszip
 pptxgen.min.js                  PptxGenJS 4.0.1, MIT                             https://github.com/gitbrent/PptxGenJS
+
+
+qpdf.js, qpdf.wasm: QPDF (https://github.com/qpdf/qpdf), Apache License 2.0, built by @neslinesli93/qpdf-wasm 0.3.1 (ISC).
+tesseract.min.js, tesseract-worker.min.js: tesseract.js 7.0.0, Apache License 2.0. One small fix in the worker: languages given as data are now named by their code.
+tesseract-core-simd-lstm.wasm.js: tesseract.js-core, Apache License 2.0.
+ocr-eng.js, ocr-hin.js, ocr-ben.js: Tesseract language data (tessdata), Apache License 2.0.

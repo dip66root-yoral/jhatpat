@@ -34,5 +34,20 @@ J.ui = (() => {
     catch (err) { console.error(err); flash(b, err.message); }
     b.disabled = false;
   }, className || 'go');
-  return { field, input, num, area, select, button, cols, stack, row, check, flash, copy, copyButton, saver };
+  // A place to drop or choose files. Tools that use it can also be handed a file by another tool.
+  function drop(text, accept, many, take, go = many ? 'Choose files' : 'Choose a file') {
+    const file = h('input', { type: 'file', accept, multiple: !!many, className: 'hide', onchange: () => { const f = [...file.files]; file.value = ''; if (f.length) take(f); } });
+    const phone = matchMedia('(pointer: coarse)').matches;
+    const box = h('label', { className: 'drop' }, h('strong', {}, phone ? text.replace(/^Drop (.*) here$/, 'Add $1') : text), h('span', { className: 'go' }, go), file);
+    box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
+    box.ondragleave = () => box.classList.remove('over');
+    box.ondrop = e => { e.preventDefault(); box.classList.remove('over'); const f = [...e.dataTransfer.files]; if (f.length) take(many ? f : f.slice(0, 1)); };
+    J.give = take;
+    return box;
+  }
+  const alertBox = () => { const p = h('p', { className: 'result bad', hidden: true }); p.setAttribute('role', 'alert'); p.say = t => { p.textContent = t || ''; p.hidden = !t; }; return p; };
+  const range = (value, min, max, oninput, step = 1) => h('input', { type: 'range', min, max, step, value, oninput: e => oninput(+e.target.value) });
+  // Where a pointer is on a canvas, in the canvas's own pixels.
+  const spot = (e, c) => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; };
+  return { drop, alertBox, range, spot, field, input, num, area, select, button, cols, stack, row, check, flash, copy, copyButton, saver };
 })();
