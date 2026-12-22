@@ -13,6 +13,7 @@
   };
   const inCat = c => Object.entries(TOOLS).filter(([, t]) => t.cat === c);
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const tile = d => `<i class="ico">${icon(d)}</i>`;
 
   const KINDS = { pdf: ['PDF', 'PDFs'], image: ['photo', 'JPG, PNG or WebP photos'], video: ['video', 'videos'], audio: ['sound file', 'sound files'] };
   function kindOf(f) {
@@ -72,6 +73,7 @@
   J.menu.start(CATS, TOOLS);
   const QUICK = ['merge', 'compress', 'photo-compress', 'signature-resize', 'passport-photo', 'scan-to-pdf', 'remove-background', 'slides', 'sign-pdf', 'image-to-text', 'video-to-mp3', 'resume', 'qr-code'];
   $('howMany').textContent = `${Object.keys(TOOLS).length} free tools`;
+  $('howSplit').textContent = `${Object.keys(TOOLS).length} tools in ${Object.keys(CATS).length} sections`;
   // Common jobs: a tool with its settings already chosen.
   const TASKS = [
     ['Photo to 50 KB', 'photo-compress', { level: 'target', kb: 50 }],
@@ -88,18 +90,23 @@
     ['White background', 'remove-background', { back: '#ffffff' }],
     ['Video under 16 MB', 'compress-video', { level: 'target', mb: 16 }]
   ];
-  $('quick').innerHTML = QUICK.map(k => `<a href="#${k}">${icon(TOOLS[k].icon)}<span>${TOOLS[k].name}</span></a>`).join('');
-  $('tasks').innerHTML = TASKS.map(([name, k], i) => `<a href="#${k}" data-i="${i}">${name}</a>`).join('');
+  $('quick').innerHTML = QUICK.map(k => `<a href="#${k}" data-c="${TOOLS[k].cat}">${icon(TOOLS[k].icon)}${TOOLS[k].name}</a>`).join('');
+  $('tasks').innerHTML = TASKS.map(([name, k], i) => `<a href="#${k}" data-c="${TOOLS[k].cat}" data-i="${i}">${name}</a>`).join('');
   $('tasks').onclick = e => {
     const a = e.target.closest('a');
     if (!a) return;
     const [, k, o] = TASKS[a.dataset.i];
     opts[k] = { ...Object.fromEntries(TOOLS[k].fields.map(f => [f.id, f.def])), ...o };
   };
-  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, title, , d]]) => `<nav aria-label="${title}"><h3><a href="#${c}-tools">${icon(d)}${name}</a></h3><ul>${inCat(c).map(([k, t]) => `<li><a href="#${k}">${t.name}</a></li>`).join('')}</ul></nav>`).join('');
+  $('tiles').innerHTML = Object.entries(CATS).map(([c, [name, title]]) => `<nav data-c="${c}" aria-label="${title}">${SCENES[c]}<h3><a href="#${c}-tools">${name}<span>${inCat(c).length} tools</span></a></h3><ul>${inCat(c).map(([k, t]) => `<li><a href="#${k}">${t.name}</a></li>`).join('')}</ul></nav>`).join('');
+  // Nothing can be pointed at on a touch screen, so there each drawing plays when it comes into view.
+  if (matchMedia('(hover: none)').matches && window.IntersectionObserver) {
+    const seen = new IntersectionObserver(all => all.forEach(x => x.target.classList.toggle('on', x.isIntersecting)), { rootMargin: '-28% 0px -28% 0px' });
+    $('tiles').querySelectorAll('.scene').forEach(s => seen.observe(s));
+  }
   $('sections').innerHTML = Object.entries(CATS).map(([c, [, title, text, d]]) =>
-    `<section class="group" data-c="${c}"><div class="top">${icon(d)}<h2>${title}</h2><p>${text}</p></div><div class="cards">${inCat(c).map(([k, t]) =>
-      `<a class="tool" href="#${k}" data-k="${k}">${icon(t.icon)}<div><h3>${t.name}</h3><p>${t.blurb}</p></div></a>`).join('')}</div></section>`).join('');
+    `<section class="group" data-c="${c}"><div class="top">${tile(d)}<h2>${title}</h2><p>${text}</p></div><div class="cards">${inCat(c).map(([k, t]) =>
+      `<a class="tool" href="#${k}" data-k="${k}">${tile(t.icon)}<div><h3>${t.name}</h3><p>${t.blurb}</p></div></a>`).join('')}</div></section>`).join('');
 
   function centre(bar, el) { bar.scrollLeft = el.offsetLeft - bar.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2; }
   function title(t) { document.title = t ? `${t} | Jhatpat` : 'Jhatpat, free online tools'; }
@@ -132,6 +139,7 @@
     title(t.name);
     $('nav').innerHTML = inCat(t.cat).map(([x, y]) => `<a href="#${x}" ${x === k ? 'aria-current="page"' : ''}>${y.tab}</a>`).join('');
     centre($('nav'), $('nav').querySelector('[aria-current]'));
+    $('toolpage').dataset.c = t.cat;
     $('where').innerHTML = `<a href="#${t.cat}-tools">${CATS[t.cat][1]}</a>`;
     $('name').textContent = t.name;
     $('blurb').textContent = t.blurb;
@@ -189,7 +197,7 @@
     $('homeFile').value = '';
     if (!held.length) return;
     $('heldName').textContent = held.length === 1 ? held[0].name : Object.entries(count).map(([k, n]) => plural(n, KINDS[k][0])).join(' and ');
-    $('acts').innerHTML = fits.map(([k, t]) => `<button type="button" data-k="${k}">${icon(t.icon)}${Object.keys(count).length > 1 ? t.name : t.tab}</button>`).join('');
+    $('acts').innerHTML = fits.map(([k, t]) => `<button type="button" data-c="${t.cat}" data-k="${k}">${icon(t.icon)}${Object.keys(count).length > 1 ? t.name : t.tab}</button>`).join('');
     $('heldName').focus({ preventScroll: true });
   }
   function openWith(k, files) {

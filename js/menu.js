@@ -26,7 +26,7 @@
     $('secs').innerHTML = Object.entries(CATS).map(([c, [name, , , d]]) =>
       `<li data-c="${c}"><a class="line${c === section ? ' now' : ''}" href="#${c}-tools"${here === `${c}-tools` ? ' aria-current="page"' : ''}>${icon(d)}<span>${name}</span><small>${Object.values(TOOLS).filter(t => t.cat === c).length}<span class="hide"> tools</span></small></a></li>`).join('');
     // The same two lists on the home page.
-    const strip = (title, list) => list.length ? `<h2>${title}</h2><ul>${list.slice(0, 6).map(k => `<li><a href="#${k}">${icon(TOOLS[k].icon)}${TOOLS[k].name}</a></li>`).join('')}</ul>` : '';
+    const strip = (title, list) => list.length ? `<h2>${title}</h2><ul>${list.slice(0, 6).map(k => `<li><a href="#${k}" data-c="${TOOLS[k].cat}">${icon(TOOLS[k].icon)}${TOOLS[k].name}</a></li>`).join('')}</ul>` : '';
     $('homeRecent').innerHTML = strip('Recent', recent);
     $('homeStars').innerHTML = strip('Favourites', stars);
   }
@@ -74,7 +74,7 @@
       list = list.filter(k => !used.has(k));
       list.forEach(k => used.add(k));
       return list.length ? `${title ? `<p role="presentation">${title}</p>` : ''}${list.map(k =>
-        `<div role="option" id="hit-${k}" data-k="${k}" data-c="${TOOLS[k].cat}">${icon(TOOLS[k].icon)}<span>${TOOLS[k].name}</span><small>${CATS[TOOLS[k].cat][0]}</small></div>`).join('')}` : '';
+        `<div role="option" id="hit-${k}" data-k="${k}" data-c="${TOOLS[k].cat}"><i class="ico">${icon(TOOLS[k].icon)}</i><span>${TOOLS[k].name}</span><small>${CATS[TOOLS[k].cat][0]}</small></div>`).join('')}` : '';
     };
     $('hits').innerHTML = found ? part('', found) : part('Recent', recent) + part('Favourites', stars) + part('All tools', Object.keys(TOOLS));
     $('none').hidden = !found || found.length > 0;

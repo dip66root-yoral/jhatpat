@@ -14,7 +14,7 @@
   --edge: #b3bac4;
   --drop: #f4f6f8;
   --drop2: #f6f8f9;
-  --on: #e4e7ec;
+  --on: #ebe6fb;
   --act: #f4f6f8;
   --line: #dfe3e8;
   --rule: #d3d8df;
@@ -24,19 +24,19 @@
   --ink2: #363d47;
   --soft: #565f6b;
   --hint: #69727e;
-  --fill: #14181d;
+  --fill: #5b3fc4;
   --fillink: #ffffff;
   --pdf: #d63a4a;
-  --photo: #12875f;
+  --photo: #0f7d57;
   --media: #2f6fdb;
-  --student: #a86a00;
-  --everyday: #9a48c4;
-  --code: #0b7f9c;
-  --main: #14181d;
+  --student: #946000;
+  --everyday: #bf2f7c;
+  --code: #0a7691;
+  --main: #5b3fc4;
   --dark: #ffffff;
-  --go2: #363d47;
+  --go2: #6d52d6;
   --star: #b97700;
-  --ring: #69727e;
+  --ring: #7a60e0;
   --bad: #fde4df;
   --badink: #8a2415;
   --bar: #ffffffeb;
@@ -60,7 +60,7 @@
   --edge: #323a45;
   --drop: #1b2128;
   --drop2: #11161b;
-  --on: #2a313a;
+  --on: #2b2547;
   --act: #1f262e;
   --line: #272e37;
   --rule: #323a45;
@@ -70,19 +70,19 @@
   --ink2: #d3d8de;
   --soft: #a3acb8;
   --hint: #929ca8;
-  --fill: #f3f5f7;
-  --fillink: #0d0f12;
-  --pdf: #ff8a8a;
-  --photo: #6fdcae;
-  --media: #86b4ff;
-  --student: #f5c463;
-  --everyday: #d9a3f7;
-  --code: #74d3ec;
-  --main: #f3f5f7;
-  --dark: #0d0f12;
-  --go2: #ffffff;
+  --fill: #b9a7ff;
+  --fillink: #160b3a;
+  --pdf: #ff7a7a;
+  --photo: #4fdba0;
+  --media: #78a9ff;
+  --student: #ffc14d;
+  --everyday: #ff8cc4;
+  --code: #4fcdf0;
+  --main: #b9a7ff;
+  --dark: #160b3a;
+  --go2: #cbbeff;
   --star: #ecc48a;
-  --ring: #a3acb8;
+  --ring: #b9a7ff;
   --bad: #4a2a2a;
   --badink: #ffdcd6;
   --bar: #0d0f12eb;
@@ -119,6 +119,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--soft); font-size: 13px; font-weight: 500 }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px }
 
+/* Each section has one colour. It tints the section's icons and panels, and a tool page takes it for its buttons. */
+[data-c=pdf] { --c: var(--pdf) }
+[data-c=photo] { --c: var(--photo) }
+[data-c=media] { --c: var(--media) }
+[data-c=student] { --c: var(--student) }
+[data-c=everyday] { --c: var(--everyday) }
+[data-c=code] { --c: var(--code) }
+#toolpage { --main: var(--c); --fill: var(--c); --ring: var(--c); --go2: color-mix(in srgb, var(--c) 84%, var(--ink)); --on: color-mix(in srgb, var(--c) 17%, var(--bg)) }
+.dark #toolpage { --fillink: #14110f; --dark: #14110f }
+.ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--panel2); color: var(--c) }
+.ico svg { width: 21px !important; height: 21px !important; color: inherit !important }
+
 /* top bar, on phones and small screens */
 header { display: flex; align-items: center; gap: 10px; padding: 10px clamp(10px, 3vw, 26px); border-bottom: 1px solid var(--line) }
 header { gap: 6px }
@@ -137,13 +149,7 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border-radius: 6
 #skip { position: fixed; left: 12px; top: -80px; z-index: 60; opacity: 0 }
 #skip:focus { top: 12px; opacity: 1 }
 
-/* side menu: each section keeps one colour, used only on its icon and on the open tool */
-#secs [data-c=pdf] { --c: var(--pdf) }
-#secs [data-c=photo] { --c: var(--photo) }
-#secs [data-c=media] { --c: var(--media) }
-#secs [data-c=student] { --c: var(--student) }
-#secs [data-c=everyday] { --c: var(--everyday) }
-#secs [data-c=code] { --c: var(--code) }
+/* side menu */
 
 #side { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; flex-direction: column; width: min(320px, 86vw); background: var(--side); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s }
 .drawer { overflow: hidden }
@@ -192,7 +198,6 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border-radius: 6
 #hits small { color: var(--soft); font-size: 14px; font-weight: 400 }
 #hits [role=option]:hover { background: var(--panel2) }
 #hits [aria-selected=true] { background: var(--on) !important }
-#hits [role=option] svg { width: 22px }
 #hits [aria-selected=true] small { color: inherit }
 #none { padding: 34px 24px; text-align: center; font-weight: 500 }
 .find-foot { display: flex; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--side); color: var(--soft); font-size: 14px }
@@ -216,62 +221,124 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border-radius: 6
 .folder { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: var(--drop); transition: background .15s, border-color .15s }
 .folder.over { background: var(--on); border-color: var(--main) }
 #hold label { display: grid; justify-items: start; gap: 10px; cursor: pointer }
-#hold label > span:not(.go) { text-wrap: balance; color: var(--soft) }
+#hold label > span:not(.go, .kinds) { text-wrap: balance; color: var(--soft) }
 .folder strong { display: block; font-size: clamp(24px, 2.2vw, 28px); font-weight: 600; line-height: 1.2; letter-spacing: -.015em }
 .folder .go { margin-top: 14px; gap: 12px }
 .folder .go svg { width: 20px; stroke-width: 2.2 }
 .folder .link { margin-top: 8px }
 #hold:has(#homeFile:focus-visible) .go { outline: 2px solid var(--main); outline-offset: 3px }
+h1 em { font-style: normal; color: var(--main) }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 }
+.kinds span { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; color: var(--ink2); font-size: 15px; font-weight: 500 }
+.kinds svg { width: 20px; color: var(--c) }
+#acts svg { color: var(--c) }
 #heldName { outline: 0 !important; font-size: 22px; overflow-wrap: anywhere }
 #held > p { margin: 4px 0 16px }
 #hero:has(#held:not([hidden])) { grid-template-columns: minmax(0, 1fr) }
 #hero:has(#held:not([hidden])) .intro { display: none }
 #acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr)); gap: 8px }
 #acts button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 600; text-align: left; line-height: 1.25; transition: background .15s }
-#acts button:hover { background: var(--fill); color: var(--fillink) }
+#acts button:hover { box-shadow: 0 0 0 2px var(--c) }
 #acts svg { width: 22px }
 #homeMsg { margin-top: 12px; font-weight: 600 }
 .block { margin-bottom: 52px }
-.block h2 { font-size: 24px; letter-spacing: -.015em; padding-bottom: 14px; border-bottom: 2px solid var(--ink) }
+.lede { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; margin-bottom: 18px }
+.lede h2, .why h2 { font-size: 26px; font-weight: 700; letter-spacing: -.02em }
+.lede p { color: var(--soft) }
 #again-row { display: grid; gap: 4px; margin-bottom: 40px }
 #again-row:not(:has(a)) { display: none }
 #again-row > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start }
 #again-row h2 { font-size: 15px; line-height: 44px; font-weight: 500; color: var(--soft) }
 #again-row ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none }
 #again-row a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--grab); text-underline-offset: 5px }
-#again-row a:hover, #tiles a:hover, #where a:hover { color: var(--main); text-decoration-color: currentColor }
-#again-row svg { display: none; width: 20px; color: var(--soft) }
-.jobs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(28px, 5vw, 72px) }
-.lines { display: grid; grid-template-columns: minmax(0, 1fr) }
-.lines a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 10px 30px 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.3; text-decoration: none }
-.lines a::after, .tool::after { content: ''; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border: solid var(--soft); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); transition: right .15s }
-.lines a:hover, .tool:hover h3 { color: var(--main) }
-.lines a:hover::after, .tool:hover::after { right: 1px; border-color: var(--main) }
-.lines svg { width: 24px; color: var(--soft) }
-#tasks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px }
-#tasks a { font-weight: 500 }
-#tiles nav { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line) }
-#tiles h3 a { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; font-size: 19px; text-decoration: none }
-#tiles h3 svg { width: 24px; color: var(--soft) }
-#tiles ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none }
-#tiles li a { display: flex; align-items: center; min-height: 40px; line-height: 1.3; color: var(--ink2); text-decoration: none }
+#again-row a:hover, #where a:hover { color: var(--main); text-decoration-color: currentColor }
+#again-row svg { display: none; width: 20px; color: var(--c) }
+.pills { display: flex; flex-wrap: wrap; gap: 10px }
+.pills a { display: inline-flex; align-items: center; gap: 11px; min-height: 50px; padding: 6px 22px 6px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s }
+.pills svg { width: 20px; stroke-width: 2.1; color: var(--c) }
+.pills.small a { min-height: 44px; padding: 5px 18px; font-size: 15px; font-weight: 500 }
+.pills a:hover { border-color: var(--c); background: var(--panel2) }
+.tool::after { content: ''; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border: solid var(--soft); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); transition: right .15s }
+.tool:hover h3 { color: var(--c) }
+.tool:hover::after { right: 1px; border-color: var(--c) }
+#tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px }
+#tiles nav { display: flex; flex-direction: column; grid-column: span 7; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); transition: border-color .25s }
+#tiles nav:nth-child(4n + 2), #tiles nav:nth-child(4n + 3) { grid-column: span 5 }
+#tiles nav:hover { border-color: var(--c) }
+#tiles h3 a { display: flex; align-items: baseline; justify-content: space-between; min-height: 44px; padding: 16px 22px 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-decoration: none }
+#tiles h3 span { color: var(--soft); font-size: 14px; font-weight: 500; letter-spacing: 0 }
+#tiles ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 4px 22px 16px; list-style: none }
+#tiles li a { display: flex; align-items: center; min-height: 40px; color: var(--ink2); text-decoration: none }
+#tiles a:hover { color: var(--c) }
 #tiles li a:hover { text-decoration: underline; text-underline-offset: 4px }
+
+/* The section drawings. "Before" is how they rest, "after" is .on or a pointed-at panel. */
+.scene { --paper: #ffffff; --pen: #c3cad3; --sheet: #aeb6c1; display: block; flex: 1 0 200px; width: 100%; height: 200px; padding: 14px 0; border-bottom: 1px solid var(--line); background: var(--well) radial-gradient(var(--line) 1.2px, transparent 1.3px) 0 0 / 18px 18px; fill: none; stroke: none }
+.dark .scene { --paper: #e8ebef; --pen: #b3bbc6; --sheet: #0d0f12 }
+.scene text { fill: var(--ink); font-size: 15px; font-weight: 600 }
+.scene .big { font-size: 24px; font-weight: 700 }
+.scene .mono text { font: 500 15px ui-monospace, Consolas, Menlo, monospace }
+.scene .hot { fill: var(--c) }
+.scene .paper { fill: var(--paper); stroke: var(--sheet) }
+.scene .back { opacity: .45 }
+.scene .pen { fill: var(--pen) }
+.scene .ink { fill: #1d232b }
+.scene .tone, .scene .bar, .scene .orb, .scene .key { fill: var(--c) }
+.scene .tag, .scene .field { fill: var(--panel); stroke: var(--edge) }
+.scene .axis { stroke: var(--edge) }
+.scene .sign { stroke: var(--c); stroke-width: 3; stroke-linecap: round }
+.scene .shot { fill: var(--lift) }
+.scene .hill { fill: var(--soft) }
+.scene .far { opacity: .5 }
+.scene .veil { fill: var(--well); opacity: 0; transition: opacity .5s }
+.scene .grip { stroke: var(--c); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+.scene .reel { fill: var(--panel2); stroke: var(--edge) }
+.scene .cut { fill: var(--well); opacity: 0 }
+.scene .play { stroke: var(--ink); stroke-width: 3; opacity: 0 }
+.scene .eye { stroke: #1d232b; stroke-width: 7; stroke-linejoin: round }
+.scene .dot { fill: #1d232b }
+.scene .move { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1), opacity .35s }
+.scene .after { opacity: 0; transform: translateY(8px) }
+.sheet1 { transform: translate(-98px, 6px) rotate(-9deg) }
+.sheet3 { transform: translate(98px, 6px) rotate(9deg) }
+.scene .crop { transform: scale(1.9, 1.13) translate(-3%, 0) }
+.scene .from { transform: translateX(-84px) }
+.scene .to { transform: translateX(84px) }
+.scene .grow { transform-origin: bottom; transform: scaleY(.35) }
+.scene .dot { opacity: .16; transform: scale(.6) }
+.scene .key { opacity: .3 }
+:is(#tiles nav:is(:hover, :focus-within) .scene, .scene.on) {
+  & .before { opacity: 0; transform: translateY(-8px) }
+  & .after { opacity: 1; transform: none }
+  & .sheet1 { transform: translate(-7px, 5px) rotate(-3deg) }
+  & .sheet3 { transform: translate(7px, 5px) rotate(3deg) }
+  & .veil { opacity: .8 }
+  & .crop, & .grow, & .dot, & .from, & .to { transform: none }
+  & .dot, & .key { opacity: 1 }
+  & .cut { opacity: .82 }
+  & .play { opacity: 1; transform: translateX(120px); transition: transform 2.2s linear .3s, opacity .3s }
+  & .in { transform: translateX(24px) }
+}
+.scene :is(.d1, .k1, .g1) { transition-delay: 60ms }
+.scene :is(.d2, .k2, .g2) { transition-delay: 120ms }
+.scene :is(.d3, .k3, .g3) { transition-delay: 180ms }
+.scene :is(.d4, .k4, .g4) { transition-delay: 240ms }
+.scene :is(.d5, .k5, .g5) { transition-delay: 300ms }
+.scene :is(.d6, .k6, .g6) { transition-delay: 360ms }
 .group { padding: 0 0 40px }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-bottom: 14px; border-bottom: 2px solid var(--ink) }
-.top > svg { width: 26px; color: var(--main) }
 .top p { color: var(--soft) }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 72px) }
 .tool { position: relative; display: flex; align-items: center; gap: 18px; padding: 14px 34px 14px 0; min-height: 82px; border-bottom: 1px solid var(--line); text-decoration: none }
 .tool svg { width: 28px; height: 28px; color: var(--soft) }
 .tool p { font-size: 15px; line-height: 1.4; color: var(--soft) }
-.why h2 { font-size: 24px; letter-spacing: -.015em; padding-bottom: 14px; border-bottom: 2px solid var(--ink) }
-.why > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; padding-top: 20px }
+.why > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; padding-top: 16px }
 .why h3 { margin-bottom: 6px }
 .why p { color: var(--soft) }
 
 #listHead { outline: 0; font-size: clamp(32px, 4vw, 46px); margin-bottom: 26px }
 .one .top { padding-bottom: 18px }
-.one .top :is(h2, svg) { display: none }
+.one .top :is(h2, .ico) { display: none }
 .one .top p { font-size: 18px }
 
 /* tool page */
@@ -531,16 +598,14 @@ footer a { padding-block: 10px }
 @media (max-width: 1079px) { header .combo, .far { display: none } }
 @media (max-width: 1000px), (min-width: 1080px) and (max-width: 1290px) {
   .split { grid-template-columns: minmax(0, 1fr) } form { position: static } .grid { max-height: 460px }
-  #tasks { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 760px), (max-width: 992px) and (pointer: fine) {
   .why > div, .tips { grid-template-columns: minmax(0, 1fr) }
   .cols { grid-template-columns: minmax(0, 1fr) }
   .side { position: static }
   .lead { font-size: 18px }
-  #hero, .jobs, .cards { grid-template-columns: minmax(0, 1fr) }
-  #tiles nav { grid-template-columns: minmax(0, 1fr) }
-  #tiles ul { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)) }
+  #hero, .cards { grid-template-columns: minmax(0, 1fr) }
+  #tiles nav:nth-child(n) { grid-column: 1 / -1 }
   header .combo { display: none }
   #hero { margin-bottom: 36px }
 }
@@ -659,4 +724,14 @@ video.plate { background: #000; width: 100% }
   #again-row a:hover { color: var(--ink) }
   #again-row a:focus-visible { outline-offset: -3px }
   #again-row svg { display: block }
+}
+@media (max-width: 1160px) and (min-width: 761px) {
+}
+@media (max-width: 520px) {
+  .pills { gap: 8px }
+  .pills a { min-height: 46px; padding: 5px 16px 5px 13px; gap: 9px; font-size: 15px }
+  .pills.small a { padding: 5px 15px }
+  #tiles ul { padding: 2px 18px 12px }
+  #tiles h3 a { padding: 14px 18px 0 }
+  .scene { flex-basis: 170px; height: 170px; padding: 10px 0 }
 }
