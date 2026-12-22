@@ -1,0 +1,14 @@
+Open-source parts used by Jhatpat, kept here so the site does not depend on other servers.
+
+mediabunny.js, mp3-encoder.js,
+aac-encoder.js                  Mediabunny 1.66.5, Mozilla Public License 2.0   https://github.com/Vanilagy/mediabunny
+                                mp3-encoder.js contains LAME, LGPL. aac-encoder.js contains FFmpeg, LGPL.
+                                The import line of both was changed to load the local mediabunny.js.
+gifenc.js                       gifenc 1.0.3, MIT                                https://github.com/mattdesl/gifenc
+qrcode.js                       qrcode-generator 2.0.4, MIT                      https://github.com/kazuhikoarase/qrcode-generator
+ort.js, ort-wasm-simd.wasm      ONNX Runtime Web 1.17.3, MIT                     https://github.com/microsoft/onnxruntime
+u2netp.js                       U-2-Net (small), Apache License 2.0              https://github.com/xuebinqin/U-2-Net
+pdf-lib.min.js                  pdf-lib 1.17.1, MIT                              https://github.com/Hopding/pdf-lib
+pdf.min.js, pdf.worker.min.js   PDF.js 3.11.174, Apache License 2.0              https://github.com/mozilla/pdf.js
+jszip.min.js                    JSZip 3.10.1, MIT                                https://github.com/Stuk/jszip
+pptxgen.min.js                  PptxGenJS 4.0.1, MIT                             https://github.com/gitbrent/PptxGenJS

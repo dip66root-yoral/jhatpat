@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jhatpat, free online tools</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free tools for PDFs, photos, videos, study and everyday work. Your files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jhatpat">
+<meta property="og:title" content="Jhatpat, free online tools">
+<meta property="og:description" content="PDFs, photos, videos, slides and study work, all in one place. Free, no sign-up, and your files never leave your device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171a">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar1">
+    <a class="brand" href="#home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Jhatpat</a>
+    <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off"></div>
+  </div>
+  <div class="wrap"><nav class="strip" id="cats" aria-label="Sections"></nav></div>
+</header>
+
+<noscript><p class="wrap">Jhatpat needs JavaScript. Please turn it on in your browser, then reload this page.</p></noscript>
+
+<main id="home">
+  <div class="wrap">
+    <div id="hero">
+      <h1 lang="hi-Latn">Har file ka kaam, jhatpat.</h1>
+      <p class="lead">PDFs, photos, videos, study work and everyday jobs, all in one place. Your files never leave your device.</p>
+      <div class="folder" id="folder">
+        <div id="hold">
+          <label for="homeFile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M12 18v-7M9 13.5l3-3 3 3"/></svg>
+            <span><strong>Add any file</strong>A PDF, photo, video or sound. Then pick what to do with it.</span>
+            <span class="go" aria-hidden="true">Choose a file</span>
+          </label>
+          <input id="homeFile" type="file" class="hide" multiple aria-label="Choose a PDF, photo, video or sound file">
+          <button class="link" id="homeSample" type="button">Try a sample</button>
+        </div>
+        <div id="held" hidden>
+          <strong id="heldName" tabindex="-1"></strong>
+          <p>What do you want to do with it?</p>
+          <div id="acts"></div>
+          <button class="link" id="drophold" type="button">Choose another file</button>
+        </div>
+        <p id="homeMsg" role="alert" hidden></p>
+      </div>
+    </div>
+    <nav id="tiles" aria-label="Sections"></nav>
+    <h1 id="listHead" tabindex="-1" hidden></h1>
+    <div id="sections"></div>
+    <p id="none" hidden>No tool matches that search. Try "KB", "MP3" or "resume".</p>
+    <section class="why" id="why">
+      <h2>Why your files are safe here</h2>
+      <div>
+        <div><h3>Nothing is uploaded</h3><p>The tools run inside your browser, so photos, marksheets, ID cards and bank papers stay with you.</p></div>
+        <div><h3>Your original is untouched</h3><p>Every tool makes a new file and leaves yours as it was.</p></div>
+        <div><h3>No fixed size limit</h3><p>It depends on your device's memory. Use a laptop for very large files.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="toolpage" hidden>
+  <div class="wrap">
+      <nav class="strip sub" id="nav" aria-label="Tools in this section"></nav>
+      <h1 id="name" tabindex="-1"></h1>
+      <p class="blurb" id="blurb"></p>
+      <div class="sheet" id="sheet">
+        <div id="empty">
+          <label class="drop" id="drop" for="file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M12 18v-7M9 13.5l3-3 3 3"/></svg>
+            <strong id="dropText">Drop PDFs here</strong>
+            <span class="go" id="choose" aria-hidden="true">Choose files</span>
+          </label>
+          <input id="file" type="file" class="hide">
+          <p class="try" id="sampleRow">No file handy? <button class="link" id="sample" type="button">Try a sample</button></p>
+        </div>
+
+        <div id="work" hidden>
+          <div class="bar">
+            <span id="count"></span>
+            <button class="quiet" id="add" type="button">Add more</button>
+            <button class="quiet" id="undo" type="button">Undo</button>
+            <button class="quiet" id="clear" type="button">Start over</button>
+          </div>
+          <div class="split">
+            <div>
+              <ul class="grid" id="grid"></ul>
+              <div id="edit" hidden><canvas id="board" aria-label="Your photo. Use the arrow keys to move things."></canvas><p id="boardNote" class="soft"></p></div>
+              <div id="play" hidden><div id="player"></div><p id="playNote" class="soft"></p></div>
+            </div>
+            <form id="opts"><div id="fields"></div><button class="go" id="go">Merge</button></form>
+          </div>
+        </div>
+
+        <div id="busy" hidden><p id="busyText">Working…</p><div class="track"><i id="fill"></i></div><p id="busyNote" class="soft"></p><button class="quiet" id="stop" type="button">Cancel</button></div>
+
+        <div id="done" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
+          <h2 id="doneName"></h2>
+          <p id="doneNote"></p>
+          <div id="peek"></div>
+          <div class="row"><button class="go" id="save" type="button">Save file</button><button class="quiet" id="back" type="button">Change settings</button><button class="quiet" id="again" type="button">New file</button></div>
+          <div id="chain"><p>Do more with this file</p><div class="row" id="chainTools"></div></div>
+        </div>
+        <p id="msg" role="alert" hidden></p>
+      </div>
+
+      <div class="sheet" id="panel" hidden></div>
+
+      <div class="tips">
+        <div id="stepsBox"><h2>How to do it</h2><ol id="steps"></ol></div>
+        <div><h2>Good to know</h2><p id="tip"></p></div>
+      </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Jhatpat, made by Dipanjan Karmakar.</span><a href="https://github.com/dip66root-yoral">GitHub</a></div></footer>
+
+<script src="js/util.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf-list.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/media.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/writer.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
